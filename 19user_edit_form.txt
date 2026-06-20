@@ -1,0 +1,39 @@
+<html>
+    <head><title>修改使用者</title></head>
+    <body>
+    <?php
+    // 關閉錯誤報告，保護敏感系統資訊
+    error_reporting(0);
+    
+    // 啟動 Session，確認管理員是否已登入
+    session_start();
+    
+    // 檢查登入狀態，若未登入則提示並導回登入頁
+    if (!$_SESSION["id"]) {
+        echo "請登入帳號";
+        echo "<meta http-equiv=REFRESH content='3, url=2.login.html'>";
+    }
+    else {    
+        // 建立資料庫連線
+        $conn = mysqli_connect("120.105.96.90", "immust", "immustimmust", "immust");
+        
+        // 查詢指定 ID 的使用者資料
+        $result = mysqli_query($conn, "SELECT * FROM user WHERE id='{$_GET['id']}'");
+        
+        // 將查詢結果轉為陣列，方便後續讀取欄位值
+        $row = mysqli_fetch_array($result);
+        
+        // 輸出修改表單
+        // 注意：這裡使用 <input type=hidden> 來傳遞 id，確保該欄位無法被使用者修改
+        echo "
+        <form method=post action=20.user_edit.php>
+            <input type=hidden name=id value={$row['id']}>
+            帳號：{$row['id']}<br> 
+            密碼：<input type=text name=pwd value={$row['pwd']}><p></p>
+            <input type=submit value=修改>
+        </form>
+        ";
+    }
+    ?>
+    </body>
+</html>

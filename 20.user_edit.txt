@@ -1,0 +1,31 @@
+<?php
+// 關閉錯誤訊息顯示，防止敏感資訊外洩
+error_reporting(0);
+
+// 啟動 Session，確認管理員是否已登入
+session_start();
+
+// 權限檢查：若無登入 ID，提示並導回登入頁
+if (!$_SESSION["id"]) {
+    echo "請登入帳號";
+    echo "<meta http-equiv=REFRESH content='3, url=2.login.html'>";
+}
+else {    
+    // 建立與 MySQL 資料庫的連線
+    $conn = mysqli_connect("120.105.96.90", "immust", "immustimmust", "immust");
+    
+    // 執行 SQL 更新指令
+    // 語法：UPDATE 表格名稱 SET 欄位=新值 WHERE 條件
+    // 將對應 ID 的密碼更新為表單傳入的新值
+    if (!mysqli_query($conn, "UPDATE user SET pwd='{$_POST['pwd']}' WHERE id='{$_POST['id']}'")) {
+        // 更新失敗時的處理
+        echo "修改錯誤";
+        echo "<meta http-equiv=REFRESH content='3, url=18.user.php'>";
+    }
+    else {
+        // 更新成功時的處理
+        echo "修改成功，三秒鐘後回到網頁";
+        echo "<meta http-equiv=REFRESH content='3, url=18.user.php'>";
+    }
+}
+?>

@@ -1,0 +1,30 @@
+<?php
+// 關閉錯誤報告，保護伺服器資訊不外洩
+error_reporting(0);
+
+// 啟動 Session，確認使用者具備編輯權限
+session_start();
+
+// 權限檢查：若 Session 未登入，提示並導回登入頁
+if (!$_SESSION["id"]) {
+    echo "請登入帳號";
+    echo "<meta http-equiv=REFRESH content='3, url=2.login.html'>";
+}
+else {    
+    // 建立與 MySQL 資料庫的連線
+    $conn = mysqli_connect("120.105.96.90", "immust", "immustimmust", "immust");
+    
+    // 執行 SQL UPDATE 指令，根據表單送出的 bid 來更新該筆佈告的欄位資訊
+    // 更新欄位包含：標題(title), 內容(content), 發布時間(time), 類型(type)
+    if (!mysqli_query($conn, "UPDATE bulletin SET title='{$_POST['title']}', content='{$_POST['content']}', time='{$_POST['time']}', type={$_POST['type']} WHERE bid='{$_POST['bid']}'")) {
+        // 更新失敗時的提示
+        echo "修改錯誤";
+        echo "<meta http-equiv=REFRESH content='3, url=11.bulletin.php'>";
+    }
+    else {
+        // 更新成功時的提示，並於 3 秒後導回佈告列表
+        echo "修改成功，三秒鐘後回到佈告欄列表";
+        echo "<meta http-equiv=REFRESH content='3, url=11.bulletin.php'>";
+    }
+}
+?>

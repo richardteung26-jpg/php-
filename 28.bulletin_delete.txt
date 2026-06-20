@@ -1,0 +1,32 @@
+<?php
+// 關閉錯誤報告，避免伺服器路徑等資訊外洩
+error_reporting(0);
+
+// 啟動 Session，確保只有登入的使用者可以執行刪除權限
+session_start();
+
+// 權限檢查：若 Session 無 id，禁止存取並強制導向至登入頁
+if (!$_SESSION["id"]) {
+    echo "請登入帳號";
+    echo "<meta http-equiv=REFRESH content='3, url=2.login.html'>";
+}
+else {    
+    // 建立與 MySQL 資料庫的連線
+    $conn = mysqli_connect("120.105.96.90", "immust", "immustimmust", "immust");
+    
+    // 準備 SQL 刪除指令
+    // 使用 $_GET 取得要刪除的佈告編號(bid)
+    $sql = "DELETE FROM bulletin WHERE bid='{$_GET["bid"]}'";
+    
+    // 執行 SQL 指令並檢查是否成功
+    if (!mysqli_query($conn, $sql)) {
+        echo "佈告刪除錯誤";
+    }
+    else {
+        echo "佈告刪除成功";
+    }
+    
+    // 不論刪除成功與否，3 秒後皆跳轉回佈告列表頁面
+    echo "<meta http-equiv=REFRESH content='3, url=11.bulletin.php'>";
+}
+?>

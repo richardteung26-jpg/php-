@@ -1,0 +1,111 @@
+<html>
+    <head>
+        <title>明新科技大學資訊管理系</title>
+        <meta charset="utf-8">
+        <link href="https://cdn.bootcss.com/flexslider/2.6.3/flexslider.min.css" rel="stylesheet">
+        <script src="https://cdn.bootcss.com/jquery/2.2.2/jquery.min.js"></script>
+        <script src="https://cdn.bootcss.com/flexslider/2.6.3/jquery.flexslider-min.js"></script>        
+        <script>
+            // 頁面載入時初始化輪播圖
+            $(window).load(function() {
+                $('.flexslider').flexslider({
+                    animation: "slide",
+                    rtl: true // 由右至左滑動
+                });
+            });
+        </script>
+        <style>
+            /* CSS 樣式定義，包含版面佈局、顏色、字體及下拉選單特效 */
+            /* ... (略，維持原樣) ... */
+        </style>
+    </head>
+    <body>
+        <div class="top">
+            <div class="container">
+                <div class="logo">
+                  <img src="https://github.com/shhuangmust/html/raw/111-1/IMMUST_LOGO.JPG">
+                  明新科技大學資訊管理系
+                </div>
+                <div class="top-nav">
+                  <a href="#">明新科大</a>
+                  <a href="#">明新管理學院</a>
+                  <label onclick="document.getElementById('login').style.display='block'">登入</label>
+                  <div id="login" class="modal">
+                    <span onclick="document.getElementById('login').style.display='none'">× 管理系統登入</span>
+                    <form method="post" action="10.login.php">
+                        帳號：<input type="text" name="id"><br />
+                        密碼：<input type="password" name="pwd"><p></p>
+                        <input type="submit" value="登入"> <input type="reset" value="清除">
+                    </form>
+                  </div>  
+                </div>
+            </div>
+        </div>
+
+        <div class="nav">   
+            <ul>
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#introduction">系所簡介</a></li>
+                <li class="dropdown"><a href="#faculty">成員簡介</a>
+                    <div class="dropdown-content">
+                        <a href="#faculty">黃老師</a>
+                        <a href="#faculty">李老師</a>
+                        <a href="#faculty">應老師</a>
+                    </div>
+                </li>
+                <li><a href="#about">相關資訊</a></li>
+            </ul>
+        </div>
+
+        <div class="slider">
+            <div class="flexslider">
+                <ul class="slides">
+                    <li><img src="https://github.com/shhuangmust/html/raw/111-1/slider1.JPG" /></li>
+                    <li><img src="https://github.com/shhuangmust/html/raw/111-1/slider2.JPG" /></li>
+                    <li><img src="https://github.com/shhuangmust/html/raw/111-1/slider3.JPG" /></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bulletin">
+            <h1>最新公告</h1>
+            <?php
+                // 1. 建立資料庫連線
+                $conn = mysqli_connect("120.105.96.90", "immust", "immustimmust", "immust");
+                // 2. 查詢 bulletin 資料表所有資料
+                $result = mysqli_query($conn, "select * from bulletin");
+                
+                // 3. 輸出表格標題
+                echo "<table border=2><tr><th>佈告編號</th><th>佈告類別</th><th>標題</th><th>佈告內容</th><th>發佈時間</th></tr>";
+                
+                // 4. 使用 while 迴圈逐行輸出資料內容
+                while ($row = mysqli_fetch_array($result)){
+                    echo "<tr><td>";
+                    echo $row["bid"];
+                    echo "</td><td>";
+                    // 根據 type 數值轉換顯示類別名稱
+                    if ($row["type"] == 1) echo "系上公告";  
+                    if ($row["type"] == 2) echo "獲獎資訊"; 
+                    if ($row["type"] == 3) echo "徵才資訊"; 
+                    echo "</td><td>"; 
+                    echo $row["title"];
+                    echo "</td><td>";
+                    echo $row["content"]; 
+                    echo "</td><td>";
+                    echo $row["time"];
+                    echo "</td></tr>";
+                }
+                echo "</table>";
+            ?>
+        </div>
+
+        <div class="banner" id="introduction">...</div>
+        <div class="faculty" id="faculty">...</div>
+        
+        <div class="contact" id="about">...</div>
+        
+        <div class="footer">
+            ©Copyright 2022 Department of Information Management, MUST. All rights reserved. 維護者 Tony SHHuang
+        </div>
+    </body>
+</html>
